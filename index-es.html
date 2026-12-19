@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Planificador de franjas de atención | Zion Tech Group</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.">
+<link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-es.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/dispatch-window-optimizer/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/dispatch-window-optimizer/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:clamp(1rem,4vw,2rem);line-height:1.55}h1,a{color:#8dc7ff}nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav [aria-current]{font-weight:700}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #a4d7ff;outline-offset:3px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem}.fields label{display:flex;flex-direction:column;gap:.35rem}.fields input{padding:.5rem;width:8rem;max-width:100%;box-sizing:border-box}button{margin-top:1rem;background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out:not(:empty){margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:1rem}</style>
+</head>
+<body>
+<header><h1>Planificador de franjas de atención</h1><nav aria-label="Idiomas"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es" aria-current="page">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main><p>Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.</p><p>Este ejemplo supone 40 horas semanales por técnico. No comprueba disponibilidad ni cualificaciones y no programa visitas.</p><p>Ejemplo ficticio: 60 trabajos, 8 técnicos y franjas de 4 horas dan 80 franjas y un 75% de utilización.</p>
+<section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estime la carga de trabajo semanal</h2>
+<p id="estimate-help">Use cero o más trabajos y valores positivos para técnicos y horas. Los campos vacíos o los valores no válidos pueden invalidar la estimación.</p>
+<div class="fields" aria-describedby="estimate-help"><label for="j">Trabajos por semana<input id="j" type="number" value="60"></label><label for="t">Técnicos<input id="t" type="number" value="8"></label><label for="w">Duración de la franja (horas)<input id="w" type="number" value="4"></label></div>
+<button id="estimate" type="button" onclick="go()">Estimar</button>
+<div id="out" role="status" aria-live="polite"></div></section></main>
+<footer><p><a href="https://ziontechgroup.com/zion-app-network/directory-es.html" id="directory-return" hreflang="es">Volver al directorio de aplicaciones de Zion</a> · <a href="https://github.com/Zion-support/dispatch-window-optimizer">Código fuente en GitHub</a> · <a href="https://ziontechgroup.com/field-tech-scheduler/" hreflang="en">Planificador de técnicos de campo (en inglés)</a></p></footer>
+<script>const copy = ["Capacidad semanal","franjas","Utilización","Utilización alta: revise el personal y las franjas disponibles","Utilización moderada","Utilización baja","Franja orientativa","horas",""];
+function go(){const g=id=>+document.getElementById(id).value;
+const cap=g('t')*40/g('w'),util=Math.round(g('j')/cap*100);
+const [capacity,windows,used,high,medium,low,example,hours,percentSep]=copy;
+document.getElementById('out').textContent=capacity+': '+Math.round(cap)+' '+windows+'\n'+used+': '+util+percentSep+'% · '+(util>90?high:util>70?medium:low)+'\n'+example+': '+(util>90?'2':util>70?'4':'6')+' '+hours;
+}</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+{
+  "en": {
+    "name": "English",
+    "route": "",
+    "catalog": "en",
+    "langLabel": "Language",
+    "title": "Dispatch Window Optimizer",
+    "lead": "Estimate how many service windows fit in a week and what share the planned jobs would use.",
+    "limits": "This planning example assumes 40 hours per technician each week. It does not check availability, match skills or book visits.",
+    "sample": "Fictional example: 60 jobs, 8 technicians and 4 hours per window give 80 windows and 75% utilization.",
+    "estimateTitle": "Estimate weekly workload",
+    "hint": "Use zero or more jobs and positive technician and hour values. Blank or invalid entries can make the estimate unusable.",
+    "labels": [
+      "Jobs per week",
+      "Technicians",
+      "Window length (hours)"
+    ],
+    "action": "Estimate",
+    "results": [
+      "Weekly capacity",
+      "windows",
+      "Utilization",
+      "High utilization: review staffing and available windows",
+      "Moderate utilization",
+      "Low utilization",
+      "Illustrative window",
+      "hours"
+    ],
+    "directory": "Back to the Zion App Network",
+    "source": "Source on GitHub",
+    "scheduler": "Field Tech Scheduler"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "route": "index-pt-br.html",
+    "catalog": "pt",
+    "langLabel": "Idiomas",
+    "title": "Planejador de janelas de atendimento",
+    "lead": "Estime quantas janelas de atendimento cabem em uma semana e quanto dessa capacidade os chamados planejados ocupariam.",
+    "limits": "Este exemplo de planejamento considera 40 horas semanais por técnico. Não consulta disponibilidade, não confere qualificações e não agenda visitas.",
+    "sample": "Exemplo fictício: 60 chamados, 8 técnicos e janelas de 4 horas resultam em 80 janelas e 75% de utilização.",
+    "estimateTitle": "Estime a carga de trabalho semanal",
+    "hint": "Use zero ou mais chamados e valores positivos para técnicos e horas. Campos em branco ou valores inválidos podem tornar a estimativa inutilizável.",
+    "labels": [
+      "Chamados por semana",
+      "Técnicos",
+      "Duração da janela (horas)"
+    ],
+    "action": "Estimar",
+    "results": [
+      "Capacidade semanal",
+      "janelas",
+      "Utilização",
+      "Utilização alta: reveja a equipe e as janelas disponíveis",
+      "Utilização moderada",
+      "Utilização baixa",
+      "Janela ilustrativa",
+      "horas"
+    ],
+    "directory": "Voltar ao diretório de apps da Zion",
+    "source": "Código-fonte no GitHub",
+    "scheduler": "Planejador de técnicos de campo (em inglês)"
+  },
+  "es": {
+    "name": "Español",
+    "route": "index-es.html",
+    "catalog": "es",
+    "langLabel": "Idiomas",
+    "title": "Planificador de franjas de atención",
+    "lead": "Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.",
+    "limits": "Este ejemplo supone 40 horas semanales por técnico. No comprueba disponibilidad ni cualificaciones y no programa visitas.",
+    "sample": "Ejemplo ficticio: 60 trabajos, 8 técnicos y franjas de 4 horas dan 80 franjas y un 75% de utilización.",
+    "estimateTitle": "Estime la carga de trabajo semanal",
+    "hint": "Use cero o más trabajos y valores positivos para técnicos y horas. Los campos vacíos o los valores no válidos pueden invalidar la estimación.",
+    "labels": [
+      "Trabajos por semana",
+      "Técnicos",
+      "Duración de la franja (horas)"
+    ],
+    "action": "Estimar",
+    "results": [
+      "Capacidad semanal",
+      "franjas",
+      "Utilización",
+      "Utilización alta: revise el personal y las franjas disponibles",
+      "Utilización moderada",
+      "Utilización baja",
+      "Franja orientativa",
+      "horas"
+    ],
+    "directory": "Volver al directorio de aplicaciones de Zion",
+    "source": "Código fuente en GitHub",
+    "scheduler": "Planificador de técnicos de campo (en inglés)"
+  },
+  "fr": {
+    "name": "Français",
+    "route": "index-fr.html",
+    "catalog": "fr",
+    "langLabel": "Langues",
+    "title": "Estimation des créneaux d’intervention",
+    "lead": "Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.",
+    "limits": "Cet exemple suppose 40 heures hebdomadaires par technicien. Il ne vérifie ni les disponibilités ni les qualifications et ne réserve aucune intervention.",
+    "sample": "Exemple fictif : 60 interventions, 8 techniciens et des créneaux de 4 heures donnent 80 créneaux et un taux d’utilisation de 75 %.",
+    "estimateTitle": "Estimez la charge de travail hebdomadaire",
+    "hint": "Saisissez zéro intervention ou plus, ainsi que des valeurs positives pour les techniciens et les heures. Des champs vides ou des valeurs non valides peuvent rendre l’estimation inutilisable.",
+    "labels": [
+      "Interventions par semaine",
+      "Techniciens",
+      "Durée du créneau (heures)"
+    ],
+    "action": "Estimer",
+    "results": [
+      "Capacité hebdomadaire",
+      "créneaux",
+      "Taux d’utilisation",
+      "Taux élevé : revoyez les effectifs et les créneaux disponibles",
+      "Taux modéré",
+      "Taux faible",
+      "Créneau indicatif",
+      "heures"
+    ],
+    "percentSep": " ",
+    "directory": "Retour à l’annuaire des applications Zion",
+    "source": "Code source sur GitHub",
+    "scheduler": "Planificateur des techniciens de terrain (en anglais)"
+  },
+  "de": {
+    "name": "Deutsch",
+    "route": "index-de.html",
+    "catalog": "de",
+    "langLabel": "Sprachen",
+    "title": "Zeitfenster für Einsätze planen",
+    "lead": "Schätzen Sie, wie viele Einsatzfenster in eine Woche passen und welchen Anteil die geplanten Aufträge belegen würden.",
+    "limits": "Dieses Planungsbeispiel rechnet mit 40 Wochenstunden pro Fachkraft. Es prüft weder Verfügbarkeit noch Qualifikationen und bucht keine Einsätze.",
+    "sample": "Fiktives Beispiel: 60 Aufträge, 8 Fachkräfte und Zeitfenster von jeweils 4 Stunden ergeben 80 Zeitfenster und 75 % Auslastung.",
+    "estimateTitle": "Wöchentliche Arbeitslast abschätzen",
+    "hint": "Verwenden Sie null oder mehr Aufträge sowie positive Werte für Fachkräfte und Stunden. Leere oder ungültige Eingaben können die Schätzung unbrauchbar machen.",
+    "labels": [
+      "Aufträge pro Woche",
+      "Fachkräfte",
+      "Dauer des Zeitfensters (Stunden)"
+    ],
+    "action": "Schätzen",
+    "results": [
+      "Wöchentliche Kapazität",
+      "Zeitfenster",
+      "Auslastung",
+      "Hohe Auslastung: Personal und verfügbare Zeitfenster prüfen",
+      "Mittlere Auslastung",
+      "Niedrige Auslastung",
+      "Beispielhaftes Zeitfenster",
+      "Stunden"
+    ],
+    "percentSep": " ",
+    "directory": "Zurück zum Verzeichnis der Zion-Apps",
+    "source": "Quellcode auf GitHub",
+    "scheduler": "Einsatzplaner für Fachkräfte (auf Englisch)"
+  }
+}
