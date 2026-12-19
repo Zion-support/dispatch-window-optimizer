@@ -1,1 +1,33 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Dispatch Window Optimizer</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}input{padding:.5rem;width:110px}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>🗓️ Dispatch Window Optimizer</h1><p>Optimize your service windows.</p><label>Jobs/week: <input id="j" type="number" value="60"></label> <label>Techs: <input id="t" type="number" value="8"></label> <label>Window length (h): <input id="w" type="number" value="4"></label> <button onclick="go()">Optimize</button><div id="out"></div><script>function go(){const g=id=>+document.getElementById(id).value;const cap=g('t')*40/g('w'),util=Math.round(g('j')/cap*100);document.getElementById('out').textContent=`Weekly capacity: ${Math.round(cap)} windows\nUtilization: ${util}% ${util>90?'🔴 over capacity — add windows or techs':util>70?'🟢 optimal':'🟡 underutilized — tighten windows'}\nRecommended window: ${util>90?'2h':util>70?'4h':'6h'} slots\n\nAI dispatch with skills/geo matching: commercial@ziontechgroup.com`}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/dispatch-window-optimizer">GitHub</a> · <a href="https://ziontechgroup.com/field-tech-scheduler/">Field Tech Scheduler</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dispatch Window Optimizer | Zion Tech Group</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate how many service windows fit in a week and what share the planned jobs would use.">
+<link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/dispatch-window-optimizer/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/dispatch-window-optimizer/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:clamp(1rem,4vw,2rem);line-height:1.55}h1,a{color:#8dc7ff}nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav [aria-current]{font-weight:700}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #a4d7ff;outline-offset:3px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem}.fields label{display:flex;flex-direction:column;gap:.35rem}.fields input{padding:.5rem;width:8rem;max-width:100%;box-sizing:border-box}button{margin-top:1rem;background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out:not(:empty){margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:1rem}</style>
+</head>
+<body>
+<header><h1>Dispatch Window Optimizer</h1><nav aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main><p>Estimate how many service windows fit in a week and what share the planned jobs would use.</p><p>This planning example assumes 40 hours per technician each week. It does not check availability, match skills or book visits.</p><p>Fictional example: 60 jobs, 8 technicians and 4 hours per window give 80 windows and 75% utilization.</p>
+<section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estimate weekly workload</h2>
+<p id="estimate-help">Use zero or more jobs and positive technician and hour values. Blank or invalid entries can make the estimate unusable.</p>
+<div class="fields" aria-describedby="estimate-help"><label for="j">Jobs per week<input id="j" type="number" value="60"></label><label for="t">Technicians<input id="t" type="number" value="8"></label><label for="w">Window length (hours)<input id="w" type="number" value="4"></label></div>
+<button id="estimate" type="button" onclick="go()">Estimate</button>
+<div id="out" role="status" aria-live="polite"></div></section></main>
+<footer><p><a href="https://ziontechgroup.com/apps/" id="directory-return" hreflang="en">Back to the Zion App Network</a> · <a href="https://github.com/Zion-support/dispatch-window-optimizer">Source on GitHub</a> · <a href="https://ziontechgroup.com/field-tech-scheduler/" hreflang="en">Field Tech Scheduler</a></p></footer>
+<script>const copy = ["Weekly capacity","windows","Utilization","High utilization: review staffing and available windows","Moderate utilization","Low utilization","Illustrative window","hours",""];
+function go(){const g=id=>+document.getElementById(id).value;
+const cap=g('t')*40/g('w'),util=Math.round(g('j')/cap*100);
+const [capacity,windows,used,high,medium,low,example,hours,percentSep]=copy;
+document.getElementById('out').textContent=capacity+': '+Math.round(cap)+' '+windows+'\n'+used+': '+util+percentSep+'% · '+(util>90?high:util>70?medium:low)+'\n'+example+': '+(util>90?'2':util>70?'4':'6')+' '+hours;
+}</script>
+</body>
+</html>

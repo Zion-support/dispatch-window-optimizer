@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Estimation des créneaux d’intervention | Zion Tech Group</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.">
+<link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/dispatch-window-optimizer/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/dispatch-window-optimizer/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/dispatch-window-optimizer/">
+<style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:clamp(1rem,4vw,2rem);line-height:1.55}h1,a{color:#8dc7ff}nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav [aria-current]{font-weight:700}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #a4d7ff;outline-offset:3px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem}.fields label{display:flex;flex-direction:column;gap:.35rem}.fields input{padding:.5rem;width:8rem;max-width:100%;box-sizing:border-box}button{margin-top:1rem;background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out:not(:empty){margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:1rem}</style>
+</head>
+<body>
+<header><h1>Estimation des créneaux d’intervention</h1><nav aria-label="Langues"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main><p>Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.</p><p>Cet exemple suppose 40 heures hebdomadaires par technicien. Il ne vérifie ni les disponibilités ni les qualifications et ne réserve aucune intervention.</p><p>Exemple fictif : 60 interventions, 8 techniciens et des créneaux de 4 heures donnent 80 créneaux et un taux d’utilisation de 75 %.</p>
+<section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estimez la charge de travail hebdomadaire</h2>
+<p id="estimate-help">Saisissez zéro intervention ou plus, ainsi que des valeurs positives pour les techniciens et les heures. Des champs vides ou des valeurs non valides peuvent rendre l’estimation inutilisable.</p>
+<div class="fields" aria-describedby="estimate-help"><label for="j">Interventions par semaine<input id="j" type="number" value="60"></label><label for="t">Techniciens<input id="t" type="number" value="8"></label><label for="w">Durée du créneau (heures)<input id="w" type="number" value="4"></label></div>
+<button id="estimate" type="button" onclick="go()">Estimer</button>
+<div id="out" role="status" aria-live="polite"></div></section></main>
+<footer><p><a href="https://ziontechgroup.com/zion-app-network/directory-fr.html" id="directory-return" hreflang="fr">Retour à l’annuaire des applications Zion</a> · <a href="https://github.com/Zion-support/dispatch-window-optimizer">Code source sur GitHub</a> · <a href="https://ziontechgroup.com/field-tech-scheduler/" hreflang="en">Planificateur des techniciens de terrain (en anglais)</a></p></footer>
+<script>const copy = ["Capacité hebdomadaire","créneaux","Taux d’utilisation","Taux élevé : revoyez les effectifs et les créneaux disponibles","Taux modéré","Taux faible","Créneau indicatif","heures"," "];
+function go(){const g=id=>+document.getElementById(id).value;
+const cap=g('t')*40/g('w'),util=Math.round(g('j')/cap*100);
+const [capacity,windows,used,high,medium,low,example,hours,percentSep]=copy;
+document.getElementById('out').textContent=capacity+': '+Math.round(cap)+' '+windows+'\n'+used+': '+util+percentSep+'% · '+(util>90?high:util>70?medium:low)+'\n'+example+': '+(util>90?'2':util>70?'4':'6')+' '+hours;
+}</script>
+</body>
+</html>
