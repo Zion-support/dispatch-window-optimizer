@@ -20,6 +20,7 @@ async function main(){
     for(const width of [390,1366])for(const [lang,l] of Object.entries(locales)){
       const page=await browser.newPage({viewport:{width,height:768}});
       const seen=[];
+      const dispatch=origin+'/smart-dispatch-optimizer/'+l.route;
       const directory=lang==='en'?origin+'/apps/':origin+'/zion-app-network/directory-'+l.catalog+'.html';
       await page.route('**/*', req=>{
         const u=req.request().url();
@@ -27,6 +28,7 @@ async function main(){
         if(req.request().method()!=='GET')return req.abort();
         if(files[u])return req.fulfill({contentType:'text/html; charset=utf-8',body:files[u]});
         if(u===directory)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
+        if(u===dispatch)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h2 id="dispatch-example" tabindex="-1">Dispatch example fixture</h2></html>'});
         return req.abort();
       });
       assert.equal((await page.goto(base+l.route+'#window-estimate')).status(),200);
@@ -53,6 +55,18 @@ async function main(){
       }
       assert.equal(seen.length,count);
       await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),directory);
+      await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'https://github.com/Zion-support/dispatch-window-optimizer');
+      await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),origin+'/field-tech-scheduler/');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),'en');
+      await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('id'),'dispatch-example-link');
+      assert.equal(await page.locator(':focus').getAttribute('href'),dispatch+'#dispatch-example');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator(':focus').innerText(),l.dispatchExample);
+      await Promise.all([page.waitForURL(dispatch+'#dispatch-example'),page.keyboard.press('Enter')]);
+      await page.waitForFunction(()=>document.activeElement?.id==='dispatch-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.goBack();await page.waitForURL(base+l.route+'#window-estimate');
+      await page.locator('#directory-return').focus();
       await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       await page.goBack();await page.waitForURL(base+l.route+'#window-estimate');
@@ -63,9 +77,9 @@ async function main(){
       const [next,k]=Object.entries(locales).find(([key])=>key!==lang);
       await Promise.all([page.waitForURL(base+k.route),page.locator('nav a[hreflang="'+next+'"]').press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),next);
-      assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory)));
+      assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch)));
       await page.close();
-      console.log(lang+' '+width+'px: 6 fictional numeric cases; keyboard, language switch and directory passed');
+      console.log(lang+' '+width+'px: 6 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
     }
   } finally {await browser.close();}
 }

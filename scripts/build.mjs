@@ -16,6 +16,7 @@ for (const [lang, l] of Object.entries(locales)) {
   const fields = [['j','60'],['t','8'],['w','4']].map(([id, value], index) =>
     '<label for="'+id+'">'+esc(l.labels[index])+'<input id="'+id+'" type="number" value="'+value+'"></label>');
   const directory = lang === 'en' ? origin + '/apps/' : origin + '/zion-app-network/directory-' + l.catalog + '.html';
+  const dispatch = origin + '/smart-dispatch-optimizer/' + l.route + '#dispatch-example';
   const serialized = JSON.stringify([...l.results, l.percentSep ?? '']).replace(/</g,'\\u003c');
   const script = [
     'const copy = '+serialized+';',
@@ -40,7 +41,7 @@ for (const [lang, l] of Object.entries(locales)) {
     '<div class="fields" aria-describedby="estimate-help">'+fields.join('')+'</div>',
     '<button id="estimate" type="button" onclick="go()">'+esc(l.action)+'</button>',
     '<div id="out" role="status" aria-live="polite"></div></section></main>',
-    '<footer><p>'+link(directory, l.directory, ' id="directory-return" hreflang="'+lang+'"')+' · '+link(repo,l.source)+' · '+link(origin+'/field-tech-scheduler/',l.scheduler,' hreflang="en"')+'</p></footer>',
+    '<footer><p>'+link(directory, l.directory, ' id="directory-return" hreflang="'+lang+'"')+' · '+link(repo,l.source)+' · '+link(origin+'/field-tech-scheduler/',l.scheduler,' hreflang="en"')+'</p><p>'+link(dispatch,l.dispatchExample,' id="dispatch-example-link" hreflang="'+lang+'"')+'</p></footer>',
     '<script>'+script+'</script>', '</body>', '</html>', '',
   ].join('\n');
   const file = new URL('../'+(l.route || 'index.html'), import.meta.url);
