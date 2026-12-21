@@ -39,6 +39,11 @@ async function main(){
       assert.equal(await page.locator('form,input:not([type=number]),iframe,script[src]').count(),0);
       assert.equal(await page.locator('#out').innerText(),'');
       assert.equal(await page.locator('#out').getAttribute('role'),'status');
+      const example=page.locator('section[aria-labelledby="window-overlap-example"]');
+      assert.equal(await example.getByRole('heading',{level:2}).innerText(),l.overlapTitle);
+      assert.equal(await example.locator('p').innerText(),l.overlapBody);
+      assert.match(l.overlapBody,/\b80\b/);
+      assert.match(l.overlapBody,/\b75\s*%/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
       for (const id of [...ids,'estimate']){
         await page.keyboard.press('Tab');
@@ -78,6 +83,12 @@ async function main(){
       await Promise.all([page.waitForURL(base+k.route),page.locator('nav a[hreflang="'+next+'"]').press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),next);
       assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch)));
+      await page.goto(base+l.route+'#window-overlap-example');
+      await page.waitForFunction(()=>document.activeElement?.id==='window-overlap-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
+      console.log(lang+' '+width+'px: fictional slot-overlap example is readable with native fragment focus and unchanged tab order');
       await page.close();
       console.log(lang+' '+width+'px: 6 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
     }

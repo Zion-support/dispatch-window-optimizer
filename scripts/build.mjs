@@ -40,7 +40,8 @@ for (const [lang, l] of Object.entries(locales)) {
     '<p id="estimate-help">'+esc(l.hint)+'</p>',
     '<div class="fields" aria-describedby="estimate-help">'+fields.join('')+'</div>',
     '<button id="estimate" type="button" onclick="go()">'+esc(l.action)+'</button>',
-    '<div id="out" role="status" aria-live="polite"></div></section></main>',
+    '<div id="out" role="status" aria-live="polite"></div></section>',
+    '<section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">'+esc(l.overlapTitle)+'</h2><p>'+esc(l.overlapBody)+'</p></section></main>',
     '<footer><p>'+link(directory, l.directory, ' id="directory-return" hreflang="'+lang+'"')+' · '+link(repo,l.source)+' · '+link(origin+'/field-tech-scheduler/',l.scheduler,' hreflang="en"')+'</p><p>'+link(dispatch,l.dispatchExample,' id="dispatch-example-link" hreflang="'+lang+'"')+'</p></footer>',
     '<script>'+script+'</script>', '</body>', '</html>', '',
   ].join('\n');

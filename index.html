@@ -21,7 +21,8 @@
 <p id="estimate-help">Use zero or more jobs and positive technician and hour values. Blank or invalid entries can make the estimate unusable.</p>
 <div class="fields" aria-describedby="estimate-help"><label for="j">Jobs per week<input id="j" type="number" value="60"></label><label for="t">Technicians<input id="t" type="number" value="8"></label><label for="w">Window length (hours)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Estimate</button>
-<div id="out" role="status" aria-live="polite"></div></section></main>
+<div id="out" role="status" aria-live="polite"></div></section>
+<section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Fictional example: Two visits at the same time</h2><p>The weekly estimate shows 80 windows at 75% utilization. Two visits need the same Tuesday morning slot, but only one qualified technician is confirmed for that time. Keep the second visit pending. Before promising the slot, ask for written confirmation of both the qualifications and availability of another technician for that exact window, or agree to a different time.</p></section></main>
 <footer><p><a href="https://ziontechgroup.com/apps/" id="directory-return" hreflang="en">Back to the Zion App Network</a> · <a href="https://github.com/Zion-support/dispatch-window-optimizer">Source on GitHub</a> · <a href="https://ziontechgroup.com/field-tech-scheduler/" hreflang="en">Field Tech Scheduler</a></p><p><a href="https://ziontechgroup.com/smart-dispatch-optimizer/#dispatch-example" id="dispatch-example-link" hreflang="en">Smart Dispatch Optimizer: review a fictional technician-selection example</a></p></footer>
 <script>const copy = ["Weekly capacity","windows","Utilization","High utilization: review staffing and available windows","Moderate utilization","Low utilization","Illustrative window","hours",""];
 function go(){const g=id=>+document.getElementById(id).value;

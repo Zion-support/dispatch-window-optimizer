@@ -29,6 +29,8 @@
     "directory": "Back to the Zion App Network",
     "source": "Source on GitHub",
     "scheduler": "Field Tech Scheduler",
+    "overlapTitle": "Fictional example: Two visits at the same time",
+    "overlapBody": "The weekly estimate shows 80 windows at 75% utilization. Two visits need the same Tuesday morning slot, but only one qualified technician is confirmed for that time. Keep the second visit pending. Before promising the slot, ask for written confirmation of both the qualifications and availability of another technician for that exact window, or agree to a different time.",
     "dispatchExample": "Smart Dispatch Optimizer: review a fictional technician-selection example"
   },
   "pt-BR": {
@@ -61,6 +63,8 @@
     "directory": "Voltar ao diretório de apps da Zion",
     "source": "Código-fonte no GitHub",
     "scheduler": "Planejador de técnicos de campo (em inglês)",
+    "overlapTitle": "Exemplo fictício: duas visitas no mesmo horário",
+    "overlapBody": "A estimativa semanal indica 80 janelas e 75% de utilização. Duas visitas precisam do mesmo horário na terça-feira de manhã, mas só há um técnico qualificado confirmado para esse horário. Mantenha a segunda visita pendente. Antes de prometer o horário, peça confirmação por escrito da qualificação e da disponibilidade de outro técnico para essa janela ou combine outro horário.",
     "dispatchExample": "Smart Dispatch Optimizer: confira um exemplo fictício de seleção de técnico"
   },
   "es": {
@@ -93,6 +97,8 @@
     "directory": "Volver al directorio de aplicaciones de Zion",
     "source": "Código fuente en GitHub",
     "scheduler": "Planificador de técnicos de campo (en inglés)",
+    "overlapTitle": "Ejemplo ficticio: dos visitas a la misma hora",
+    "overlapBody": "La estimación semanal indica 80 franjas y un 75% de utilización. Dos visitas requieren la misma franja del martes por la mañana, pero solo hay un técnico cualificado confirmado para ese horario. Deja la segunda visita pendiente. Antes de prometer la franja, pide confirmación por escrito de la cualificación y la disponibilidad de otro técnico para ese horario o acuerda otro momento.",
     "dispatchExample": "Smart Dispatch Optimizer: consulte un ejemplo ficticio de selección de personal técnico"
   },
   "fr": {
@@ -126,6 +132,8 @@
     "directory": "Retour à l’annuaire des applications Zion",
     "source": "Code source sur GitHub",
     "scheduler": "Planificateur des techniciens de terrain (en anglais)",
+    "overlapTitle": "Exemple fictif : deux interventions au même moment",
+    "overlapBody": "L’estimation hebdomadaire indique 80 créneaux et un taux d’utilisation de 75 %. Deux interventions nécessitent le même créneau le mardi matin, mais un seul technicien qualifié est confirmé pour cet horaire. Laissez la deuxième intervention en attente. Avant de promettre le créneau, demandez une confirmation écrite de la qualification et de la disponibilité d’un autre technicien pour cet horaire, ou convenez d’un autre créneau.",
     "dispatchExample": "Smart Dispatch Optimizer : consultez un exemple fictif de sélection d’un technicien"
   },
   "de": {
@@ -159,6 +167,8 @@
     "directory": "Zurück zum Verzeichnis der Zion-Apps",
     "source": "Quellcode auf GitHub",
     "scheduler": "Einsatzplaner für Fachkräfte (auf Englisch)",
+    "overlapTitle": "Fiktives Beispiel: zwei Einsätze zur gleichen Zeit",
+    "overlapBody": "Die Wochenschätzung ergibt 80 Zeitfenster bei 75 % Auslastung. Zwei Einsätze benötigen dasselbe Zeitfenster am Dienstagvormittag, aber dafür ist nur eine qualifizierte Fachkraft bestätigt. Lassen Sie den zweiten Einsatz offen. Bevor Sie den Termin zusagen, lassen Sie sich Qualifikation und Verfügbarkeit einer weiteren Fachkraft für genau dieses Zeitfenster schriftlich bestätigen oder vereinbaren Sie einen anderen Termin.",
     "dispatchExample": "Smart Dispatch Optimizer: fiktives Beispiel zur Auswahl einer Fachkraft ansehen"
   }
 }
