@@ -32,7 +32,9 @@
     "overlapTitle": "Fictional example: Two visits at the same time",
     "overlapBody": "The weekly estimate shows 80 windows at 75% utilization. Two visits need the same Tuesday morning slot, but only one qualified technician is confirmed for that time. Keep the second visit pending. Before promising the slot, ask for written confirmation of both the qualifications and availability of another technician for that exact window, or agree to a different time.",
     "dispatchExample": "Smart Dispatch Optimizer: review a fictional technician-selection example",
-    "slaWorkload": "Review the illustrative ticket-hours workload check"
+    "slaWorkload": "Review the illustrative ticket-hours workload check",
+    "visitCase": "Review a fictional 70-minute visit window",
+    "visitCaseNote": "The separate case allocates 55 minutes to work and 15 to testing. Weekly capacity does not confirm a specific visit. This link does not transfer estimates, book or authorize a visit."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -67,7 +69,9 @@
     "overlapTitle": "Exemplo fictício: duas visitas no mesmo horário",
     "overlapBody": "A estimativa semanal indica 80 janelas e 75% de utilização. Duas visitas precisam do mesmo horário na terça-feira de manhã, mas só há um técnico qualificado confirmado para esse horário. Mantenha a segunda visita pendente. Antes de prometer o horário, peça confirmação por escrito da qualificação e da disponibilidade de outro técnico para essa janela ou combine outro horário.",
     "dispatchExample": "Smart Dispatch Optimizer: confira um exemplo fictício de seleção de técnico",
-    "slaWorkload": "Confira a estimativa ilustrativa da carga horária dos chamados"
+    "slaWorkload": "Confira a estimativa ilustrativa da carga horária dos chamados",
+    "visitCase": "Revisar uma janela fictícia de visita de 70 minutos",
+    "visitCaseNote": "O caso separado destina 55 minutos para o serviço e 15 para os testes. A capacidade semanal não confirma uma visita específica. Este link não transfere estimativas, agenda nem autoriza uma visita."
   },
   "es": {
     "name": "Español",
@@ -102,7 +106,9 @@
     "overlapTitle": "Ejemplo ficticio: dos visitas a la misma hora",
     "overlapBody": "La estimación semanal indica 80 franjas y un 75% de utilización. Dos visitas requieren la misma franja del martes por la mañana, pero solo hay un técnico cualificado confirmado para ese horario. Deja la segunda visita pendiente. Antes de prometer la franja, pide confirmación por escrito de la cualificación y la disponibilidad de otro técnico para ese horario o acuerda otro momento.",
     "dispatchExample": "Smart Dispatch Optimizer: consulte un ejemplo ficticio de selección de personal técnico",
-    "slaWorkload": "Consulta la estimación ilustrativa de horas de los tickets"
+    "slaWorkload": "Consulta la estimación ilustrativa de horas de los tickets",
+    "visitCase": "Revisar una franja ficticia de visita de 70 minutos",
+    "visitCaseNote": "El caso separado asigna 55 minutos al trabajo y 15 a las pruebas. La capacidad semanal no confirma una visita concreta. Este enlace no transfiere estimaciones, programa ni autoriza una visita."
   },
   "fr": {
     "name": "Français",
@@ -138,7 +144,9 @@
     "overlapTitle": "Exemple fictif : deux interventions au même moment",
     "overlapBody": "L’estimation hebdomadaire indique 80 créneaux et un taux d’utilisation de 75 %. Deux interventions nécessitent le même créneau le mardi matin, mais un seul technicien qualifié est confirmé pour cet horaire. Laissez la deuxième intervention en attente. Avant de promettre le créneau, demandez une confirmation écrite de la qualification et de la disponibilité d’un autre technicien pour cet horaire, ou convenez d’un autre créneau.",
     "dispatchExample": "Smart Dispatch Optimizer : consultez un exemple fictif de sélection d’un technicien",
-    "slaWorkload": "Consultez l’estimation illustrative des heures de traitement des tickets"
+    "slaWorkload": "Consultez l’estimation illustrative des heures de traitement des tickets",
+    "visitCase": "Examiner un créneau d’intervention fictif de 70 minutes",
+    "visitCaseNote": "Le cas distinct prévoit 55 minutes de travail et 15 de tests. La capacité hebdomadaire ne confirme pas une intervention précise. Ce lien ne transfère aucune estimation, ne réserve ni n’autorise une intervention."
   },
   "de": {
     "name": "Deutsch",
@@ -174,6 +182,8 @@
     "overlapTitle": "Fiktives Beispiel: zwei Einsätze zur gleichen Zeit",
     "overlapBody": "Die Wochenschätzung ergibt 80 Zeitfenster bei 75 % Auslastung. Zwei Einsätze benötigen dasselbe Zeitfenster am Dienstagvormittag, aber dafür ist nur eine qualifizierte Fachkraft bestätigt. Lassen Sie den zweiten Einsatz offen. Bevor Sie den Termin zusagen, lassen Sie sich Qualifikation und Verfügbarkeit einer weiteren Fachkraft für genau dieses Zeitfenster schriftlich bestätigen oder vereinbaren Sie einen anderen Termin.",
     "dispatchExample": "Smart Dispatch Optimizer: fiktives Beispiel zur Auswahl einer Fachkraft ansehen",
-    "slaWorkload": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen"
+    "slaWorkload": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen",
+    "visitCase": "Fiktives Einsatzzeitfenster von 70 Minuten prüfen",
+    "visitCaseNote": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz."
   }
 }
