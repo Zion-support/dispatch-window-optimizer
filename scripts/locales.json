@@ -31,7 +31,8 @@
     "scheduler": "Field Tech Scheduler",
     "overlapTitle": "Fictional example: Two visits at the same time",
     "overlapBody": "The weekly estimate shows 80 windows at 75% utilization. Two visits need the same Tuesday morning slot, but only one qualified technician is confirmed for that time. Keep the second visit pending. Before promising the slot, ask for written confirmation of both the qualifications and availability of another technician for that exact window, or agree to a different time.",
-    "dispatchExample": "Smart Dispatch Optimizer: review a fictional technician-selection example"
+    "dispatchExample": "Smart Dispatch Optimizer: review a fictional technician-selection example",
+    "slaWorkload": "Review the illustrative ticket-hours workload check"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -65,7 +66,8 @@
     "scheduler": "Planejador de técnicos de campo (em inglês)",
     "overlapTitle": "Exemplo fictício: duas visitas no mesmo horário",
     "overlapBody": "A estimativa semanal indica 80 janelas e 75% de utilização. Duas visitas precisam do mesmo horário na terça-feira de manhã, mas só há um técnico qualificado confirmado para esse horário. Mantenha a segunda visita pendente. Antes de prometer o horário, peça confirmação por escrito da qualificação e da disponibilidade de outro técnico para essa janela ou combine outro horário.",
-    "dispatchExample": "Smart Dispatch Optimizer: confira um exemplo fictício de seleção de técnico"
+    "dispatchExample": "Smart Dispatch Optimizer: confira um exemplo fictício de seleção de técnico",
+    "slaWorkload": "Confira a estimativa ilustrativa da carga horária dos chamados"
   },
   "es": {
     "name": "Español",
@@ -99,7 +101,8 @@
     "scheduler": "Planificador de técnicos de campo (en inglés)",
     "overlapTitle": "Ejemplo ficticio: dos visitas a la misma hora",
     "overlapBody": "La estimación semanal indica 80 franjas y un 75% de utilización. Dos visitas requieren la misma franja del martes por la mañana, pero solo hay un técnico cualificado confirmado para ese horario. Deja la segunda visita pendiente. Antes de prometer la franja, pide confirmación por escrito de la cualificación y la disponibilidad de otro técnico para ese horario o acuerda otro momento.",
-    "dispatchExample": "Smart Dispatch Optimizer: consulte un ejemplo ficticio de selección de personal técnico"
+    "dispatchExample": "Smart Dispatch Optimizer: consulte un ejemplo ficticio de selección de personal técnico",
+    "slaWorkload": "Consulta la estimación ilustrativa de horas de los tickets"
   },
   "fr": {
     "name": "Français",
@@ -134,7 +137,8 @@
     "scheduler": "Planificateur des techniciens de terrain (en anglais)",
     "overlapTitle": "Exemple fictif : deux interventions au même moment",
     "overlapBody": "L’estimation hebdomadaire indique 80 créneaux et un taux d’utilisation de 75 %. Deux interventions nécessitent le même créneau le mardi matin, mais un seul technicien qualifié est confirmé pour cet horaire. Laissez la deuxième intervention en attente. Avant de promettre le créneau, demandez une confirmation écrite de la qualification et de la disponibilité d’un autre technicien pour cet horaire, ou convenez d’un autre créneau.",
-    "dispatchExample": "Smart Dispatch Optimizer : consultez un exemple fictif de sélection d’un technicien"
+    "dispatchExample": "Smart Dispatch Optimizer : consultez un exemple fictif de sélection d’un technicien",
+    "slaWorkload": "Consultez l’estimation illustrative des heures de traitement des tickets"
   },
   "de": {
     "name": "Deutsch",
@@ -169,6 +173,7 @@
     "scheduler": "Einsatzplaner für Fachkräfte (auf Englisch)",
     "overlapTitle": "Fiktives Beispiel: zwei Einsätze zur gleichen Zeit",
     "overlapBody": "Die Wochenschätzung ergibt 80 Zeitfenster bei 75 % Auslastung. Zwei Einsätze benötigen dasselbe Zeitfenster am Dienstagvormittag, aber dafür ist nur eine qualifizierte Fachkraft bestätigt. Lassen Sie den zweiten Einsatz offen. Bevor Sie den Termin zusagen, lassen Sie sich Qualifikation und Verfügbarkeit einer weiteren Fachkraft für genau dieses Zeitfenster schriftlich bestätigen oder vereinbaren Sie einen anderen Termin.",
-    "dispatchExample": "Smart Dispatch Optimizer: fiktives Beispiel zur Auswahl einer Fachkraft ansehen"
+    "dispatchExample": "Smart Dispatch Optimizer: fiktives Beispiel zur Auswahl einer Fachkraft ansehen",
+    "slaWorkload": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen"
   }
 }
