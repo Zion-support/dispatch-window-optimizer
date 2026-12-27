@@ -26,6 +26,33 @@ const workloadContracts={
     "label": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen"
   }
 };
+const visitContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/technician-scheduler-ai/",
+    "label": "Review a fictional 70-minute visit window",
+    "note": "The separate case allocates 55 minutes to work and 15 to testing. Weekly capacity does not confirm a specific visit. This link does not transfer estimates, book or authorize a visit."
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/technician-scheduler-ai/pt/",
+    "label": "Revisar uma janela fictícia de visita de 70 minutos",
+    "note": "O caso separado destina 55 minutos para o serviço e 15 para os testes. A capacidade semanal não confirma uma visita específica. Este link não transfere estimativas, agenda nem autoriza uma visita."
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/technician-scheduler-ai/es/",
+    "label": "Revisar una franja ficticia de visita de 70 minutos",
+    "note": "El caso separado asigna 55 minutos al trabajo y 15 a las pruebas. La capacidad semanal no confirma una visita concreta. Este enlace no transfiere estimaciones, programa ni autoriza una visita."
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/technician-scheduler-ai/fr/",
+    "label": "Examiner un créneau d’intervention fictif de 70 minutes",
+    "note": "Le cas distinct prévoit 55 minutes de travail et 15 de tests. La capacité hebdomadaire ne confirme pas une intervention précise. Ce lien ne transfère aucune estimation, ne réserve ni n’autorise une intervention."
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/technician-scheduler-ai/de/",
+    "label": "Fiktives Einsatzzeitfenster von 70 Minuten prüfen",
+    "note": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz."
+  }
+};
 function checkWorkloadStatic(){
  assert.deepEqual(Object.keys(workloadContracts).sort(),Object.keys(locales).sort());
  for(const [lang,l] of Object.entries(locales)){
@@ -34,11 +61,17 @@ function checkWorkloadStatic(){
   const footer=html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,lang);
   const anchors=[...footer.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
-  assert.equal(anchors.length,5,lang);
-  assert.match(anchors.at(-2),/\bid="dispatch-example-link"/);
-  assert.equal(anchors.at(-1),'<a href="'+w.href+'" id="sla-workload-link" hreflang="'+lang+'">'+w.label+'</a>',lang);
+  assert.equal(anchors.length,6,lang);
+  assert.match(anchors.at(-3),/\bid="dispatch-example-link"/);
+  assert.equal(anchors.at(-2),'<a href="'+w.href+'" id="sla-workload-link" hreflang="'+lang+'">'+w.label+'</a>',lang);
   assert.equal((html.match(/\bid="sla-workload-link"/g)||[]).length,1,lang);
-  console.log(lang+': exact native workload link and footer order OK');
+  const v=visitContracts[lang];
+  assert.equal(anchors.at(-1),'<a href="'+v.href+'" id="visit-case-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="visit-case-note">'+v.label+'</a>',lang);
+  assert.equal((html.match(/\bid="visit-case-link"/g)||[]).length,1,lang);
+  assert.equal((html.match(/\bid="visit-case-note"/g)||[]).length,1,lang);
+  assert.ok(footer.includes('<p id="visit-case-note">'+v.note+'</p>'),lang);
+  assert.equal(new URL(v.href).search+new URL(v.href).hash,'');
+  console.log(lang+': exact native workload/visit case links, independent note and footer order OK');
  }
 }
 checkWorkloadStatic();
@@ -60,6 +93,7 @@ async function main(){
       const seen=[];
       const workload=workloadContracts[lang];
       const workloadDoc=workload.href.split('#')[0];
+      const visit=visitContracts[lang];
       const dispatch=origin+'/smart-dispatch-optimizer/'+l.route;
       const directory=lang==='en'?origin+'/apps/':origin+'/zion-app-network/directory-'+l.catalog+'.html';
       await page.route('**/*', req=>{
@@ -69,6 +103,7 @@ async function main(){
         if(files[u])return req.fulfill({contentType:'text/html; charset=utf-8',body:files[u]});
         if(u===directory)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
         if(u===workloadDoc)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+workloadDoc+'"></head><main><h2 id="workload-calculator" tabindex="-1">Illustrative workload fixture</h2></main></html>'});
+        if(u===visit.href)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+visit.href+'"></head><main><h1>Visit case fixture</h1><input type="checkbox"><input type="checkbox"><input type="checkbox"></main></html>'});
         if(u===dispatch)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h2 id="dispatch-example" tabindex="-1">Dispatch example fixture</h2></html>'});
         return req.abort();
       });
@@ -141,6 +176,28 @@ async function main(){
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),workloadDoc);
       assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch||url===workloadDoc)));
       console.log(lang+' '+width+'px: native workload Tab/Enter and section focus fixture OK');
+      await page.goBack();await page.waitForURL(base+l.route+'#window-overlap-example');
+      const beforeVisit=await Promise.all(ids.map(id=>page.locator('#'+id).inputValue()));
+      const beforeOutput=await page.locator('#out').innerText();
+      await page.locator('#sla-workload-link').press('Tab');
+      assert.equal(await page.locator('#visit-case-link:focus').count(),1);
+      assert.equal(await page.locator('#visit-case-link').getAttribute('href'),visit.href);
+      assert.equal(await page.locator('#visit-case-link').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#visit-case-link').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('#visit-case-link').getAttribute('aria-describedby'),'visit-case-note');
+      assert.equal(await page.locator('#visit-case-link').innerText(),visit.label);
+      assert.equal(await page.locator('#visit-case-note').innerText(),visit.note);
+      await Promise.all([page.waitForURL(visit.href),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),visit.href);
+      assert.equal(await page.locator('input[type=checkbox]').count(),3);
+      assert.equal(await page.locator('input:checked,form').count(),0);
+      await page.goBack();await page.waitForURL(base+l.route+'#window-overlap-example');
+      assert.deepEqual(await Promise.all(ids.map(id=>page.locator('#'+id).inputValue())),beforeVisit);
+      assert.equal(await page.locator('#out').innerText(),beforeOutput);
+      assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch||url===workloadDoc||url===visit.href)));
+      console.log(lang+' '+width+'px: native visit case Tab/Enter, independent unchecked fixture and unchanged estimate state OK');
+
       await page.close();
       console.log(lang+' '+width+'px: 6 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
     }
