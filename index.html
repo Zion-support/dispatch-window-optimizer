@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Dispatch Window Optimizer | Zion Tech Group</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estimate how many service windows fit in a week and what share the planned jobs would use.">
+<meta name="description" content="Estimate theoretical weekly capacity in service-window equivalents and the share of that capacity planned jobs would use.">
 <link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
@@ -16,10 +16,11 @@
 </head>
 <body>
 <header><h1>Dispatch Window Optimizer</h1><nav aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
-<main><p>Estimate how many service windows fit in a week and what share the planned jobs would use.</p><p>This planning example assumes 40 hours per technician each week. It does not check availability, match skills or book visits.</p><p>Fictional example: 60 jobs, 8 technicians and 4 hours per window give 80 windows and 75% utilization.</p>
+<main><p>Estimate theoretical weekly capacity in service-window equivalents and the share of that capacity planned jobs would use.</p><p>This planning example assumes 40 hours per technician each week. It does not check availability, match skills or book visits.</p><p>Fictional example: 60 jobs, 8 technicians and 4 hours per window give 80 windows and 75% utilization.</p>
 <section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estimate weekly workload</h2>
+<p id="capacity-note">The estimate assumes all 40 hours per technician are usable for service: travel, breaks and administrative work are not deducted. The displayed capacity is rounded to the nearest whole number, while utilization uses the unrounded value. For example, 40 ÷ 16 = 2.5 is displayed as 3, not three complete bookable windows. The suggested 2-, 4- or 6-hour window is illustrative, not an SLA or booking.</p>
 <p id="estimate-help">Use zero or more jobs and positive technician and hour values. Blank or invalid entries can make the estimate unusable.</p>
-<div class="fields" aria-describedby="estimate-help"><label for="j">Jobs per week<input id="j" type="number" value="60"></label><label for="t">Technicians<input id="t" type="number" value="8"></label><label for="w">Window length (hours)<input id="w" type="number" value="4"></label></div>
+<div class="fields" aria-describedby="capacity-note estimate-help"><label for="j">Jobs per week<input id="j" type="number" value="60"></label><label for="t">Technicians<input id="t" type="number" value="8"></label><label for="w">Window length (hours)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Estimate</button>
 <div id="out" role="status" aria-live="polite"></div></section>
 <section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Fictional example: Two visits at the same time</h2><p>The weekly estimate shows 80 windows at 75% utilization. Two visits need the same Tuesday morning slot, but only one qualified technician is confirmed for that time. Keep the second visit pending. Before promising the slot, ask for written confirmation of both the qualifications and availability of another technician for that exact window, or agree to a different time.</p></section></main>
