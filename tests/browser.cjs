@@ -75,6 +75,33 @@ const capacityContracts={
     "Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung."
   ]
 };
+const surveyContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/#visit-checklist",
+    "note": "Fictional travel comparison: 1 technician × 40 weekly hours ÷ 4 hours on site = 10 theoretical windows. If each visit also needs 1 hour of travel, 40 ÷ (4 + 1) = 8 theoretical visits before breaks or other duties. This is a manual planning assumption, not a route, promise or booking. Confirm the actual travel time, access, time zone and release separately.",
+    "label": "Review the replacement-visit access and authorization checklist"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-pt-br.html#visit-checklist",
+    "note": "Comparação fictícia de deslocamento: 1 técnico × 40 horas semanais ÷ 4 horas no local = 10 janelas teóricas. Se cada visita também exigir 1 hora de deslocamento, 40 ÷ (4 + 1) = 8 visitas teóricas antes das pausas ou de outras tarefas. É uma premissa manual de planejamento, não uma rota, promessa ou agendamento. Confirme separadamente o deslocamento real, o acesso, o fuso horário e a liberação.",
+    "label": "Confira o checklist de acesso e autorização da visita de substituição"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-es.html#visit-checklist",
+    "note": "Comparación ficticia de desplazamientos: 1 técnico × 40 horas semanales ÷ 4 horas en el sitio = 10 franjas teóricas. Si cada visita requiere además 1 hora de desplazamiento, 40 ÷ (4 + 1) = 8 visitas teóricas antes de pausas u otras tareas. Es una hipótesis manual de planificación, no una ruta, promesa ni reserva. Confirma por separado el desplazamiento real, el acceso, la zona horaria y la autorización.",
+    "label": "Consulta la lista de acceso y autorización de la visita de sustitución"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-fr.html#visit-checklist",
+    "note": "Comparaison fictive des déplacements : 1 technicien × 40 heures hebdomadaires ÷ 4 heures sur site = 10 créneaux théoriques. Si chaque intervention exige aussi 1 heure de déplacement, 40 ÷ (4 + 1) = 8 interventions théoriques avant les pauses ou autres tâches. C’est une hypothèse manuelle de planification, ni un itinéraire, ni une promesse, ni une réservation. Confirmez séparément le temps de déplacement réel, l’accès, le fuseau horaire et l’autorisation.",
+    "label": "Consulter la liste de contrôle d’accès et d’autorisation du remplacement"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/zion-ai-site-survey-planner/index-de.html#visit-checklist",
+    "note": "Fiktiver Fahrzeitvergleich: 1 Fachkraft × 40 Wochenstunden ÷ 4 Stunden vor Ort = 10 theoretische Zeitfenster. Wenn jeder Einsatz zusätzlich 1 Stunde Fahrzeit erfordert, ergeben 40 ÷ (4 + 1) = 8 theoretische Einsätze vor Pausen oder anderen Aufgaben. Das ist eine manuelle Planungsannahme, keine Route, Zusage oder Buchung. Bestätigen Sie die tatsächliche Fahrzeit, den Zugang, die Zeitzone und die Freigabe separat.",
+    "label": "Checkliste für Zugang und Freigabe beim Austausch ansehen"
+  }
+};
 function checkWorkloadStatic(){
  assert.deepEqual(Object.keys(workloadContracts).sort(),Object.keys(locales).sort());
  for(const [lang,l] of Object.entries(locales)){
@@ -89,8 +116,17 @@ function checkWorkloadStatic(){
   assert.ok(html.includes('aria-describedby="capacity-note estimate-help"'),lang);
   const footer=html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,lang);
-  const anchors=[...footer.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
-  assert.equal(anchors.length,6,lang);
+  const allAnchors=[...footer.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
+  assert.equal(allAnchors.length,7,lang);
+  const anchors=allAnchors.slice(0,6);
+  const s=surveyContracts[lang];
+  assert.equal(allAnchors[6],'<a href="'+s.href+'" id="survey-access-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="travel-case">'+s.label+'</a>',lang);
+  assert.equal((html.match(/\bid="survey-access-link"/g)||[]).length,1,lang);
+  assert.equal((html.match(/\bid="travel-case"/g)||[]).length,1,lang);
+  assert.ok(footer.includes('<p id="travel-case">'+s.note+'</p>'),lang);
+  assert.equal(l.travelCase,s.note,lang);
+  assert.equal(l.surveyLink,s.label,lang);
+  assert.equal((html.match(/<a\b/g)||[]).length,12,lang);
   assert.match(anchors.at(-3),/\bid="dispatch-example-link"/);
   assert.equal(anchors.at(-2),'<a href="'+w.href+'" id="sla-workload-link" hreflang="'+lang+'">'+w.label+'</a>',lang);
   assert.equal((html.match(/\bid="sla-workload-link"/g)||[]).length,1,lang);
@@ -113,6 +149,8 @@ const cases=[
   [['91','10','4'],100,91,3,'2'],
   [['0','5','6'],33,0,5,'6'],
   [['2','1','16'],3,80,4,'4'],
+  [['10','1','4'],10,100,3,'2'],
+  [['8','1','5'],8,100,3,'2'],
 ];
 async function main(){
   const {chromium}=require('playwright');
@@ -124,6 +162,8 @@ async function main(){
       const workload=workloadContracts[lang];
       const workloadDoc=workload.href.split('#')[0];
       const visit=visitContracts[lang];
+      const survey=surveyContracts[lang];
+      const surveyDoc=survey.href.split('#')[0];
       const dispatch=origin+'/smart-dispatch-optimizer/'+l.route;
       const directory=lang==='en'?origin+'/apps/':origin+'/zion-app-network/directory-'+l.catalog+'.html';
       await page.route('**/*', req=>{
@@ -134,6 +174,7 @@ async function main(){
         if(u===directory)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
         if(u===workloadDoc)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+workloadDoc+'"></head><main><h2 id="workload-calculator" tabindex="-1">Illustrative workload fixture</h2></main></html>'});
         if(u===visit.href)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+visit.href+'"></head><main><h1>Visit case fixture</h1><input type="checkbox"><input type="checkbox"><input type="checkbox"></main></html>'});
+        if(u===surveyDoc)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+surveyDoc+'"></head><main><h2 id="visit-checklist" tabindex="-1">Access checklist fixture</h2>'+('<input type="checkbox">'.repeat(8))+'</main></html>'});
         if(u===dispatch)return req.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h2 id="dispatch-example" tabindex="-1">Dispatch example fixture</h2></html>'});
         return req.abort();
       });
@@ -232,8 +273,27 @@ async function main(){
       assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch||url===workloadDoc||url===visit.href)));
       console.log(lang+' '+width+'px: native visit case Tab/Enter, independent unchecked fixture and unchanged estimate state OK');
 
+      await page.locator('#visit-case-link').press('Tab');
+      assert.equal(await page.locator('#survey-access-link:focus').count(),1);
+      assert.equal(await page.locator('#survey-access-link').getAttribute('href'),survey.href);
+      assert.equal(await page.locator('#survey-access-link').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#survey-access-link').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('#survey-access-link').getAttribute('aria-describedby'),'travel-case');
+      assert.equal(await page.locator('#survey-access-link').innerText(),survey.label);
+      assert.equal(await page.locator('#travel-case').innerText(),survey.note);
+      await Promise.all([page.waitForURL(survey.href),page.keyboard.press('Enter')]);
+      await page.waitForFunction(()=>document.activeElement?.id==='visit-checklist');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),surveyDoc);
+      assert.equal(await page.locator('input[type=checkbox]').count(),8);
+      assert.equal(await page.locator('input:checked,form').count(),0);
+      await page.goBack();await page.waitForURL(base+l.route+'#window-overlap-example');
+      assert.deepEqual(await Promise.all(ids.map(id=>page.locator('#'+id).inputValue())),beforeVisit);
+      assert.equal(await page.locator('#out').innerText(),beforeOutput);
+      assert(seen.every(([method,url])=>method==='GET'&&(files[url]||url===directory||url===dispatch||url===workloadDoc||url===visit.href||url===surveyDoc)));
+      console.log(lang+' '+width+'px: native survey evidence link Tab/Enter, focus, untouched 8 checks fixture and Back OK');
       await page.close();
-      console.log(lang+' '+width+'px: 7 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
+      console.log(lang+' '+width+'px: 9 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
     }
   } finally {await browser.close();}
 }
