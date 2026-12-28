@@ -5,7 +5,7 @@
     "catalog": "en",
     "langLabel": "Language",
     "title": "Dispatch Window Optimizer",
-    "lead": "Estimate how many service windows fit in a week and what share the planned jobs would use.",
+    "lead": "Estimate theoretical weekly capacity in service-window equivalents and the share of that capacity planned jobs would use.",
     "limits": "This planning example assumes 40 hours per technician each week. It does not check availability, match skills or book visits.",
     "sample": "Fictional example: 60 jobs, 8 technicians and 4 hours per window give 80 windows and 75% utilization.",
     "estimateTitle": "Estimate weekly workload",
@@ -34,7 +34,8 @@
     "dispatchExample": "Smart Dispatch Optimizer: review a fictional technician-selection example",
     "slaWorkload": "Review the illustrative ticket-hours workload check",
     "visitCase": "Review a fictional 70-minute visit window",
-    "visitCaseNote": "The separate case allocates 55 minutes to work and 15 to testing. Weekly capacity does not confirm a specific visit. This link does not transfer estimates, book or authorize a visit."
+    "visitCaseNote": "The separate case allocates 55 minutes to work and 15 to testing. Weekly capacity does not confirm a specific visit. This link does not transfer estimates, book or authorize a visit.",
+    "capacityNote": "The estimate assumes all 40 hours per technician are usable for service: travel, breaks and administrative work are not deducted. The displayed capacity is rounded to the nearest whole number, while utilization uses the unrounded value. For example, 40 ÷ 16 = 2.5 is displayed as 3, not three complete bookable windows. The suggested 2-, 4- or 6-hour window is illustrative, not an SLA or booking."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -42,7 +43,7 @@
     "catalog": "pt",
     "langLabel": "Idiomas",
     "title": "Planejador de janelas de atendimento",
-    "lead": "Estime quantas janelas de atendimento cabem em uma semana e quanto dessa capacidade os chamados planejados ocupariam.",
+    "lead": "Estime a capacidade semanal teórica em equivalentes de janelas de atendimento e a parcela que os chamados planejados ocupariam.",
     "limits": "Este exemplo de planejamento considera 40 horas semanais por técnico. Não consulta disponibilidade, não confere qualificações e não agenda visitas.",
     "sample": "Exemplo fictício: 60 chamados, 8 técnicos e janelas de 4 horas resultam em 80 janelas e 75% de utilização.",
     "estimateTitle": "Estime a carga de trabalho semanal",
@@ -71,7 +72,8 @@
     "dispatchExample": "Smart Dispatch Optimizer: confira um exemplo fictício de seleção de técnico",
     "slaWorkload": "Confira a estimativa ilustrativa da carga horária dos chamados",
     "visitCase": "Revisar uma janela fictícia de visita de 70 minutos",
-    "visitCaseNote": "O caso separado destina 55 minutos para o serviço e 15 para os testes. A capacidade semanal não confirma uma visita específica. Este link não transfere estimativas, agenda nem autoriza uma visita."
+    "visitCaseNote": "O caso separado destina 55 minutos para o serviço e 15 para os testes. A capacidade semanal não confirma uma visita específica. Este link não transfere estimativas, agenda nem autoriza uma visita.",
+    "capacityNote": "A estimativa pressupõe que todas as 40 horas por técnico estejam disponíveis para atendimento: deslocamentos, pausas e tarefas administrativas não são descontados. A capacidade exibida é arredondada para o inteiro mais próximo, enquanto a utilização usa o valor sem arredondamento. Por exemplo, 40 ÷ 16 = 2,5 aparece como 3, não como três janelas completas que podem ser agendadas. A janela sugerida de 2, 4 ou 6 horas é ilustrativa, não um SLA nem um agendamento."
   },
   "es": {
     "name": "Español",
@@ -79,7 +81,7 @@
     "catalog": "es",
     "langLabel": "Idiomas",
     "title": "Planificador de franjas de atención",
-    "lead": "Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.",
+    "lead": "Estime la capacidad semanal teórica en equivalentes de franjas de atención y qué parte ocuparían los trabajos previstos.",
     "limits": "Este ejemplo supone 40 horas semanales por técnico. No comprueba disponibilidad ni cualificaciones y no programa visitas.",
     "sample": "Ejemplo ficticio: 60 trabajos, 8 técnicos y franjas de 4 horas dan 80 franjas y un 75% de utilización.",
     "estimateTitle": "Estime la carga de trabajo semanal",
@@ -108,7 +110,8 @@
     "dispatchExample": "Smart Dispatch Optimizer: consulte un ejemplo ficticio de selección de personal técnico",
     "slaWorkload": "Consulta la estimación ilustrativa de horas de los tickets",
     "visitCase": "Revisar una franja ficticia de visita de 70 minutos",
-    "visitCaseNote": "El caso separado asigna 55 minutos al trabajo y 15 a las pruebas. La capacidad semanal no confirma una visita concreta. Este enlace no transfiere estimaciones, programa ni autoriza una visita."
+    "visitCaseNote": "El caso separado asigna 55 minutos al trabajo y 15 a las pruebas. La capacidad semanal no confirma una visita concreta. Este enlace no transfiere estimaciones, programa ni autoriza una visita.",
+    "capacityNote": "La estimación supone que las 40 horas por técnico están disponibles para el servicio: no descuenta desplazamientos, pausas ni tareas administrativas. La capacidad mostrada se redondea al entero más próximo, mientras que la utilización usa el valor sin redondear. Por ejemplo, 40 ÷ 16 = 2,5 se muestra como 3, no como tres franjas completas que se puedan reservar. La franja sugerida de 2, 4 o 6 horas es orientativa, no un SLA ni una reserva."
   },
   "fr": {
     "name": "Français",
@@ -116,7 +119,7 @@
     "catalog": "fr",
     "langLabel": "Langues",
     "title": "Estimation des créneaux d’intervention",
-    "lead": "Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.",
+    "lead": "Estimez la capacité hebdomadaire théorique en équivalents de créneaux d’intervention et la part qu’occuperaient les interventions prévues.",
     "limits": "Cet exemple suppose 40 heures hebdomadaires par technicien. Il ne vérifie ni les disponibilités ni les qualifications et ne réserve aucune intervention.",
     "sample": "Exemple fictif : 60 interventions, 8 techniciens et des créneaux de 4 heures donnent 80 créneaux et un taux d’utilisation de 75 %.",
     "estimateTitle": "Estimez la charge de travail hebdomadaire",
@@ -146,7 +149,8 @@
     "dispatchExample": "Smart Dispatch Optimizer : consultez un exemple fictif de sélection d’un technicien",
     "slaWorkload": "Consultez l’estimation illustrative des heures de traitement des tickets",
     "visitCase": "Examiner un créneau d’intervention fictif de 70 minutes",
-    "visitCaseNote": "Le cas distinct prévoit 55 minutes de travail et 15 de tests. La capacité hebdomadaire ne confirme pas une intervention précise. Ce lien ne transfère aucune estimation, ne réserve ni n’autorise une intervention."
+    "visitCaseNote": "Le cas distinct prévoit 55 minutes de travail et 15 de tests. La capacité hebdomadaire ne confirme pas une intervention précise. Ce lien ne transfère aucune estimation, ne réserve ni n’autorise une intervention.",
+    "capacityNote": "L’estimation suppose que les 40 heures par technicien sont disponibles pour les interventions : déplacements, pauses et tâches administratives ne sont pas déduits. La capacité affichée est arrondie à l’entier le plus proche, tandis que le taux d’utilisation repose sur la valeur non arrondie. Par exemple, 40 ÷ 16 = 2,5 s’affiche comme 3, et non comme trois créneaux complets pouvant être réservés. Le créneau suggéré de 2, 4 ou 6 heures est indicatif, ce n’est ni un SLA ni une réservation."
   },
   "de": {
     "name": "Deutsch",
@@ -154,7 +158,7 @@
     "catalog": "de",
     "langLabel": "Sprachen",
     "title": "Zeitfenster für Einsätze planen",
-    "lead": "Schätzen Sie, wie viele Einsatzfenster in eine Woche passen und welchen Anteil die geplanten Aufträge belegen würden.",
+    "lead": "Schätzen Sie die theoretische Wochenkapazität in Einsatzfenster-Äquivalenten und den Anteil, den geplante Aufträge davon belegen würden.",
     "limits": "Dieses Planungsbeispiel rechnet mit 40 Wochenstunden pro Fachkraft. Es prüft weder Verfügbarkeit noch Qualifikationen und bucht keine Einsätze.",
     "sample": "Fiktives Beispiel: 60 Aufträge, 8 Fachkräfte und Zeitfenster von jeweils 4 Stunden ergeben 80 Zeitfenster und 75 % Auslastung.",
     "estimateTitle": "Wöchentliche Arbeitslast abschätzen",
@@ -184,6 +188,7 @@
     "dispatchExample": "Smart Dispatch Optimizer: fiktives Beispiel zur Auswahl einer Fachkraft ansehen",
     "slaWorkload": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen",
     "visitCase": "Fiktives Einsatzzeitfenster von 70 Minuten prüfen",
-    "visitCaseNote": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz."
+    "visitCaseNote": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz.",
+    "capacityNote": "Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung."
   }
 }

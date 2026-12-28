@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Planejador de janelas de atendimento | Zion Tech Group</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estime quantas janelas de atendimento cabem em uma semana e quanto dessa capacidade os chamados planejados ocupariam.">
+<meta name="description" content="Estime a capacidade semanal teórica em equivalentes de janelas de atendimento e a parcela que os chamados planejados ocupariam.">
 <link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
@@ -16,10 +16,11 @@
 </head>
 <body>
 <header><h1>Planejador de janelas de atendimento</h1><nav aria-label="Idiomas"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
-<main><p>Estime quantas janelas de atendimento cabem em uma semana e quanto dessa capacidade os chamados planejados ocupariam.</p><p>Este exemplo de planejamento considera 40 horas semanais por técnico. Não consulta disponibilidade, não confere qualificações e não agenda visitas.</p><p>Exemplo fictício: 60 chamados, 8 técnicos e janelas de 4 horas resultam em 80 janelas e 75% de utilização.</p>
+<main><p>Estime a capacidade semanal teórica em equivalentes de janelas de atendimento e a parcela que os chamados planejados ocupariam.</p><p>Este exemplo de planejamento considera 40 horas semanais por técnico. Não consulta disponibilidade, não confere qualificações e não agenda visitas.</p><p>Exemplo fictício: 60 chamados, 8 técnicos e janelas de 4 horas resultam em 80 janelas e 75% de utilização.</p>
 <section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estime a carga de trabalho semanal</h2>
+<p id="capacity-note">A estimativa pressupõe que todas as 40 horas por técnico estejam disponíveis para atendimento: deslocamentos, pausas e tarefas administrativas não são descontados. A capacidade exibida é arredondada para o inteiro mais próximo, enquanto a utilização usa o valor sem arredondamento. Por exemplo, 40 ÷ 16 = 2,5 aparece como 3, não como três janelas completas que podem ser agendadas. A janela sugerida de 2, 4 ou 6 horas é ilustrativa, não um SLA nem um agendamento.</p>
 <p id="estimate-help">Use zero ou mais chamados e valores positivos para técnicos e horas. Campos em branco ou valores inválidos podem tornar a estimativa inutilizável.</p>
-<div class="fields" aria-describedby="estimate-help"><label for="j">Chamados por semana<input id="j" type="number" value="60"></label><label for="t">Técnicos<input id="t" type="number" value="8"></label><label for="w">Duração da janela (horas)<input id="w" type="number" value="4"></label></div>
+<div class="fields" aria-describedby="capacity-note estimate-help"><label for="j">Chamados por semana<input id="j" type="number" value="60"></label><label for="t">Técnicos<input id="t" type="number" value="8"></label><label for="w">Duração da janela (horas)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Estimar</button>
 <div id="out" role="status" aria-live="polite"></div></section>
 <section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Exemplo fictício: duas visitas no mesmo horário</h2><p>A estimativa semanal indica 80 janelas e 75% de utilização. Duas visitas precisam do mesmo horário na terça-feira de manhã, mas só há um técnico qualificado confirmado para esse horário. Mantenha a segunda visita pendente. Antes de prometer o horário, peça confirmação por escrito da qualificação e da disponibilidade de outro técnico para essa janela ou combine outro horário.</p></section></main>

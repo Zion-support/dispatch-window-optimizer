@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Estimation des créneaux d’intervention | Zion Tech Group</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.">
+<meta name="description" content="Estimez la capacité hebdomadaire théorique en équivalents de créneaux d’intervention et la part qu’occuperaient les interventions prévues.">
 <link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
@@ -16,10 +16,11 @@
 </head>
 <body>
 <header><h1>Estimation des créneaux d’intervention</h1><nav aria-label="Langues"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
-<main><p>Estimez combien de créneaux tiennent dans une semaine et quelle part de cette capacité les interventions prévues occuperaient.</p><p>Cet exemple suppose 40 heures hebdomadaires par technicien. Il ne vérifie ni les disponibilités ni les qualifications et ne réserve aucune intervention.</p><p>Exemple fictif : 60 interventions, 8 techniciens et des créneaux de 4 heures donnent 80 créneaux et un taux d’utilisation de 75 %.</p>
+<main><p>Estimez la capacité hebdomadaire théorique en équivalents de créneaux d’intervention et la part qu’occuperaient les interventions prévues.</p><p>Cet exemple suppose 40 heures hebdomadaires par technicien. Il ne vérifie ni les disponibilités ni les qualifications et ne réserve aucune intervention.</p><p>Exemple fictif : 60 interventions, 8 techniciens et des créneaux de 4 heures donnent 80 créneaux et un taux d’utilisation de 75 %.</p>
 <section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estimez la charge de travail hebdomadaire</h2>
+<p id="capacity-note">L’estimation suppose que les 40 heures par technicien sont disponibles pour les interventions : déplacements, pauses et tâches administratives ne sont pas déduits. La capacité affichée est arrondie à l’entier le plus proche, tandis que le taux d’utilisation repose sur la valeur non arrondie. Par exemple, 40 ÷ 16 = 2,5 s’affiche comme 3, et non comme trois créneaux complets pouvant être réservés. Le créneau suggéré de 2, 4 ou 6 heures est indicatif, ce n’est ni un SLA ni une réservation.</p>
 <p id="estimate-help">Saisissez zéro intervention ou plus, ainsi que des valeurs positives pour les techniciens et les heures. Des champs vides ou des valeurs non valides peuvent rendre l’estimation inutilisable.</p>
-<div class="fields" aria-describedby="estimate-help"><label for="j">Interventions par semaine<input id="j" type="number" value="60"></label><label for="t">Techniciens<input id="t" type="number" value="8"></label><label for="w">Durée du créneau (heures)<input id="w" type="number" value="4"></label></div>
+<div class="fields" aria-describedby="capacity-note estimate-help"><label for="j">Interventions par semaine<input id="j" type="number" value="60"></label><label for="t">Techniciens<input id="t" type="number" value="8"></label><label for="w">Durée du créneau (heures)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Estimer</button>
 <div id="out" role="status" aria-live="polite"></div></section>
 <section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Exemple fictif : deux interventions au même moment</h2><p>L’estimation hebdomadaire indique 80 créneaux et un taux d’utilisation de 75 %. Deux interventions nécessitent le même créneau le mardi matin, mais un seul technicien qualifié est confirmé pour cet horaire. Laissez la deuxième intervention en attente. Avant de promettre le créneau, demandez une confirmation écrite de la qualification et de la disponibilité d’un autre technicien pour cet horaire, ou convenez d’un autre créneau.</p></section></main>

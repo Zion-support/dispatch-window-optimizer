@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Zeitfenster für Einsätze planen | Zion Tech Group</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Schätzen Sie, wie viele Einsatzfenster in eine Woche passen und welchen Anteil die geplanten Aufträge belegen würden.">
+<meta name="description" content="Schätzen Sie die theoretische Wochenkapazität in Einsatzfenster-Äquivalenten und den Anteil, den geplante Aufträge davon belegen würden.">
 <link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-de.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
@@ -16,10 +16,11 @@
 </head>
 <body>
 <header><h1>Zeitfenster für Einsätze planen</h1><nav aria-label="Sprachen"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></header>
-<main><p>Schätzen Sie, wie viele Einsatzfenster in eine Woche passen und welchen Anteil die geplanten Aufträge belegen würden.</p><p>Dieses Planungsbeispiel rechnet mit 40 Wochenstunden pro Fachkraft. Es prüft weder Verfügbarkeit noch Qualifikationen und bucht keine Einsätze.</p><p>Fiktives Beispiel: 60 Aufträge, 8 Fachkräfte und Zeitfenster von jeweils 4 Stunden ergeben 80 Zeitfenster und 75 % Auslastung.</p>
+<main><p>Schätzen Sie die theoretische Wochenkapazität in Einsatzfenster-Äquivalenten und den Anteil, den geplante Aufträge davon belegen würden.</p><p>Dieses Planungsbeispiel rechnet mit 40 Wochenstunden pro Fachkraft. Es prüft weder Verfügbarkeit noch Qualifikationen und bucht keine Einsätze.</p><p>Fiktives Beispiel: 60 Aufträge, 8 Fachkräfte und Zeitfenster von jeweils 4 Stunden ergeben 80 Zeitfenster und 75 % Auslastung.</p>
 <section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Wöchentliche Arbeitslast abschätzen</h2>
+<p id="capacity-note">Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung.</p>
 <p id="estimate-help">Verwenden Sie null oder mehr Aufträge sowie positive Werte für Fachkräfte und Stunden. Leere oder ungültige Eingaben können die Schätzung unbrauchbar machen.</p>
-<div class="fields" aria-describedby="estimate-help"><label for="j">Aufträge pro Woche<input id="j" type="number" value="60"></label><label for="t">Fachkräfte<input id="t" type="number" value="8"></label><label for="w">Dauer des Zeitfensters (Stunden)<input id="w" type="number" value="4"></label></div>
+<div class="fields" aria-describedby="capacity-note estimate-help"><label for="j">Aufträge pro Woche<input id="j" type="number" value="60"></label><label for="t">Fachkräfte<input id="t" type="number" value="8"></label><label for="w">Dauer des Zeitfensters (Stunden)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Schätzen</button>
 <div id="out" role="status" aria-live="polite"></div></section>
 <section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Fiktives Beispiel: zwei Einsätze zur gleichen Zeit</h2><p>Die Wochenschätzung ergibt 80 Zeitfenster bei 75 % Auslastung. Zwei Einsätze benötigen dasselbe Zeitfenster am Dienstagvormittag, aber dafür ist nur eine qualifizierte Fachkraft bestätigt. Lassen Sie den zweiten Einsatz offen. Bevor Sie den Termin zusagen, lassen Sie sich Qualifikation und Verfügbarkeit einer weiteren Fachkraft für genau dieses Zeitfenster schriftlich bestätigen oder vereinbaren Sie einen anderen Termin.</p></section></main>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Planificador de franjas de atención | Zion Tech Group</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.">
+<meta name="description" content="Estime la capacidad semanal teórica en equivalentes de franjas de atención y qué parte ocuparían los trabajos previstos.">
 <link rel="canonical" href="https://ziontechgroup.com/dispatch-window-optimizer/index-es.html">
 <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/dispatch-window-optimizer/">
 <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html">
@@ -16,10 +16,11 @@
 </head>
 <body>
 <header><h1>Planificador de franjas de atención</h1><nav aria-label="Idiomas"><a href="./" lang="en" hreflang="en">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es" aria-current="page">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
-<main><p>Estime cuántas franjas de atención caben en una semana y qué parte ocuparían los trabajos previstos.</p><p>Este ejemplo supone 40 horas semanales por técnico. No comprueba disponibilidad ni cualificaciones y no programa visitas.</p><p>Ejemplo ficticio: 60 trabajos, 8 técnicos y franjas de 4 horas dan 80 franjas y un 75% de utilización.</p>
+<main><p>Estime la capacidad semanal teórica en equivalentes de franjas de atención y qué parte ocuparían los trabajos previstos.</p><p>Este ejemplo supone 40 horas semanales por técnico. No comprueba disponibilidad ni cualificaciones y no programa visitas.</p><p>Ejemplo ficticio: 60 trabajos, 8 técnicos y franjas de 4 horas dan 80 franjas y un 75% de utilización.</p>
 <section aria-labelledby="window-estimate"><h2 id="window-estimate" tabindex="-1">Estime la carga de trabajo semanal</h2>
+<p id="capacity-note">La estimación supone que las 40 horas por técnico están disponibles para el servicio: no descuenta desplazamientos, pausas ni tareas administrativas. La capacidad mostrada se redondea al entero más próximo, mientras que la utilización usa el valor sin redondear. Por ejemplo, 40 ÷ 16 = 2,5 se muestra como 3, no como tres franjas completas que se puedan reservar. La franja sugerida de 2, 4 o 6 horas es orientativa, no un SLA ni una reserva.</p>
 <p id="estimate-help">Use cero o más trabajos y valores positivos para técnicos y horas. Los campos vacíos o los valores no válidos pueden invalidar la estimación.</p>
-<div class="fields" aria-describedby="estimate-help"><label for="j">Trabajos por semana<input id="j" type="number" value="60"></label><label for="t">Técnicos<input id="t" type="number" value="8"></label><label for="w">Duración de la franja (horas)<input id="w" type="number" value="4"></label></div>
+<div class="fields" aria-describedby="capacity-note estimate-help"><label for="j">Trabajos por semana<input id="j" type="number" value="60"></label><label for="t">Técnicos<input id="t" type="number" value="8"></label><label for="w">Duración de la franja (horas)<input id="w" type="number" value="4"></label></div>
 <button id="estimate" type="button" onclick="go()">Estimar</button>
 <div id="out" role="status" aria-live="polite"></div></section>
 <section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">Ejemplo ficticio: dos visitas a la misma hora</h2><p>La estimación semanal indica 80 franjas y un 75% de utilización. Dos visitas requieren la misma franja del martes por la mañana, pero solo hay un técnico cualificado confirmado para ese horario. Deja la segunda visita pendiente. Antes de prometer la franja, pide confirmación por escrito de la cualificación y la disponibilidad de otro técnico para ese horario o acuerda otro momento.</p></section></main>
