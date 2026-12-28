@@ -19,6 +19,7 @@ for (const [lang, l] of Object.entries(locales)) {
   const workload = origin + '/sla-risk-forecaster/' + l.route + '#workload-calculator';
   const dispatch = origin + '/smart-dispatch-optimizer/' + l.route + '#dispatch-example';
   const visitCase = origin + '/technician-scheduler-ai/' + (lang === 'en' ? '' : l.catalog + '/');
+  const survey = origin + '/zion-ai-site-survey-planner/' + l.route + '#visit-checklist';
   const serialized = JSON.stringify([...l.results, l.percentSep ?? '']).replace(/</g,'\\u003c');
   const script = [
     'const copy = '+serialized+';',
@@ -45,7 +46,7 @@ for (const [lang, l] of Object.entries(locales)) {
     '<button id="estimate" type="button" onclick="go()">'+esc(l.action)+'</button>',
     '<div id="out" role="status" aria-live="polite"></div></section>',
     '<section aria-labelledby="window-overlap-example"><h2 id="window-overlap-example" tabindex="-1">'+esc(l.overlapTitle)+'</h2><p>'+esc(l.overlapBody)+'</p></section></main>',
-    '<footer><p>'+link(directory, l.directory, ' id="directory-return" hreflang="'+lang+'"')+' · '+link(repo,l.source)+' · '+link(origin+'/field-tech-scheduler/',l.scheduler,' hreflang="en"')+'</p><p>'+link(dispatch,l.dispatchExample,' id="dispatch-example-link" hreflang="'+lang+'"')+'</p><p>'+link(workload,l.slaWorkload,' id="sla-workload-link" hreflang="'+lang+'"')+'</p><p>'+link(visitCase,l.visitCase,' id="visit-case-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="visit-case-note"')+'</p><p id="visit-case-note">'+esc(l.visitCaseNote)+'</p></footer>',
+    '<footer><p>'+link(directory, l.directory, ' id="directory-return" hreflang="'+lang+'"')+' · '+link(repo,l.source)+' · '+link(origin+'/field-tech-scheduler/',l.scheduler,' hreflang="en"')+'</p><p>'+link(dispatch,l.dispatchExample,' id="dispatch-example-link" hreflang="'+lang+'"')+'</p><p>'+link(workload,l.slaWorkload,' id="sla-workload-link" hreflang="'+lang+'"')+'</p><p>'+link(visitCase,l.visitCase,' id="visit-case-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="visit-case-note"')+'</p><p id="visit-case-note">'+esc(l.visitCaseNote)+'</p><p id="travel-case">'+esc(l.travelCase)+'</p><p>'+link(survey,l.surveyLink,' id="survey-access-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="travel-case"')+'</p></footer>',
     '<script>'+script+'</script>', '</body>', '</html>', '',
   ].join('\n');
   const file = new URL('../'+(l.route || 'index.html'), import.meta.url);
