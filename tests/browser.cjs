@@ -53,11 +53,40 @@ const visitContracts={
     "note": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz."
   }
 };
+const capacityContracts={
+  "en": [
+    "Estimate theoretical weekly capacity in service-window equivalents and the share of that capacity planned jobs would use.",
+    "The estimate assumes all 40 hours per technician are usable for service: travel, breaks and administrative work are not deducted. The displayed capacity is rounded to the nearest whole number, while utilization uses the unrounded value. For example, 40 ÷ 16 = 2.5 is displayed as 3, not three complete bookable windows. The suggested 2-, 4- or 6-hour window is illustrative, not an SLA or booking."
+  ],
+  "pt-BR": [
+    "Estime a capacidade semanal teórica em equivalentes de janelas de atendimento e a parcela que os chamados planejados ocupariam.",
+    "A estimativa pressupõe que todas as 40 horas por técnico estejam disponíveis para atendimento: deslocamentos, pausas e tarefas administrativas não são descontados. A capacidade exibida é arredondada para o inteiro mais próximo, enquanto a utilização usa o valor sem arredondamento. Por exemplo, 40 ÷ 16 = 2,5 aparece como 3, não como três janelas completas que podem ser agendadas. A janela sugerida de 2, 4 ou 6 horas é ilustrativa, não um SLA nem um agendamento."
+  ],
+  "es": [
+    "Estime la capacidad semanal teórica en equivalentes de franjas de atención y qué parte ocuparían los trabajos previstos.",
+    "La estimación supone que las 40 horas por técnico están disponibles para el servicio: no descuenta desplazamientos, pausas ni tareas administrativas. La capacidad mostrada se redondea al entero más próximo, mientras que la utilización usa el valor sin redondear. Por ejemplo, 40 ÷ 16 = 2,5 se muestra como 3, no como tres franjas completas que se puedan reservar. La franja sugerida de 2, 4 o 6 horas es orientativa, no un SLA ni una reserva."
+  ],
+  "fr": [
+    "Estimez la capacité hebdomadaire théorique en équivalents de créneaux d’intervention et la part qu’occuperaient les interventions prévues.",
+    "L’estimation suppose que les 40 heures par technicien sont disponibles pour les interventions : déplacements, pauses et tâches administratives ne sont pas déduits. La capacité affichée est arrondie à l’entier le plus proche, tandis que le taux d’utilisation repose sur la valeur non arrondie. Par exemple, 40 ÷ 16 = 2,5 s’affiche comme 3, et non comme trois créneaux complets pouvant être réservés. Le créneau suggéré de 2, 4 ou 6 heures est indicatif, ce n’est ni un SLA ni une réservation."
+  ],
+  "de": [
+    "Schätzen Sie die theoretische Wochenkapazität in Einsatzfenster-Äquivalenten und den Anteil, den geplante Aufträge davon belegen würden.",
+    "Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung."
+  ]
+};
 function checkWorkloadStatic(){
  assert.deepEqual(Object.keys(workloadContracts).sort(),Object.keys(locales).sort());
  for(const [lang,l] of Object.entries(locales)){
   const w=workloadContracts[lang];
   const html=files[base+l.route];
+  const [lead,note]=capacityContracts[lang];
+  assert.equal(l.lead,lead,lang);assert.equal(l.capacityNote,note,lang);
+  assert.ok(html.includes('<meta name="description" content="'+lead+'">'),lang);
+  assert.ok(html.includes('<main><p>'+lead+'</p>'),lang);
+  assert.ok(html.includes('<p id="capacity-note">'+note+'</p>'),lang);
+  assert.equal((html.match(/\bid="capacity-note"/g)||[]).length,1,lang);
+  assert.ok(html.includes('aria-describedby="capacity-note estimate-help"'),lang);
   const footer=html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,lang);
   const anchors=[...footer.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
@@ -83,6 +112,7 @@ const cases=[
   [['90','10','4'],100,90,4,'4'],
   [['91','10','4'],100,91,3,'2'],
   [['0','5','6'],33,0,5,'6'],
+  [['2','1','16'],3,80,4,'4'],
 ];
 async function main(){
   const {chromium}=require('playwright');
@@ -115,6 +145,10 @@ async function main(){
       assert.equal(await page.locator('form,input:not([type=number]),iframe,script[src]').count(),0);
       assert.equal(await page.locator('#out').innerText(),'');
       assert.equal(await page.locator('#out').getAttribute('role'),'status');
+      const [lead,note]=capacityContracts[lang];
+      assert.equal(await page.locator('main > p').first().innerText(),lead);
+      assert.equal(await page.locator('#capacity-note').innerText(),note);
+      assert.equal(await page.locator('.fields').getAttribute('aria-describedby'),'capacity-note estimate-help');
       const example=page.locator('section[aria-labelledby="window-overlap-example"]');
       assert.equal(await example.getByRole('heading',{level:2}).innerText(),l.overlapTitle);
       assert.equal(await example.locator('p').innerText(),l.overlapBody);
@@ -199,7 +233,7 @@ async function main(){
       console.log(lang+' '+width+'px: native visit case Tab/Enter, independent unchecked fixture and unchanged estimate state OK');
 
       await page.close();
-      console.log(lang+' '+width+'px: 6 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
+      console.log(lang+' '+width+'px: 7 fictional numeric cases; keyboard, language switch, same-language example and directory passed');
     }
   } finally {await browser.close();}
 }
