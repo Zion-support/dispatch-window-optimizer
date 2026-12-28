@@ -35,7 +35,9 @@
     "slaWorkload": "Review the illustrative ticket-hours workload check",
     "visitCase": "Review a fictional 70-minute visit window",
     "visitCaseNote": "The separate case allocates 55 minutes to work and 15 to testing. Weekly capacity does not confirm a specific visit. This link does not transfer estimates, book or authorize a visit.",
-    "capacityNote": "The estimate assumes all 40 hours per technician are usable for service: travel, breaks and administrative work are not deducted. The displayed capacity is rounded to the nearest whole number, while utilization uses the unrounded value. For example, 40 ÷ 16 = 2.5 is displayed as 3, not three complete bookable windows. The suggested 2-, 4- or 6-hour window is illustrative, not an SLA or booking."
+    "capacityNote": "The estimate assumes all 40 hours per technician are usable for service: travel, breaks and administrative work are not deducted. The displayed capacity is rounded to the nearest whole number, while utilization uses the unrounded value. For example, 40 ÷ 16 = 2.5 is displayed as 3, not three complete bookable windows. The suggested 2-, 4- or 6-hour window is illustrative, not an SLA or booking.",
+    "travelCase": "Fictional travel comparison: 1 technician × 40 weekly hours ÷ 4 hours on site = 10 theoretical windows. If each visit also needs 1 hour of travel, 40 ÷ (4 + 1) = 8 theoretical visits before breaks or other duties. This is a manual planning assumption, not a route, promise or booking. Confirm the actual travel time, access, time zone and release separately.",
+    "surveyLink": "Review the replacement-visit access and authorization checklist"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -73,7 +75,9 @@
     "slaWorkload": "Confira a estimativa ilustrativa da carga horária dos chamados",
     "visitCase": "Revisar uma janela fictícia de visita de 70 minutos",
     "visitCaseNote": "O caso separado destina 55 minutos para o serviço e 15 para os testes. A capacidade semanal não confirma uma visita específica. Este link não transfere estimativas, agenda nem autoriza uma visita.",
-    "capacityNote": "A estimativa pressupõe que todas as 40 horas por técnico estejam disponíveis para atendimento: deslocamentos, pausas e tarefas administrativas não são descontados. A capacidade exibida é arredondada para o inteiro mais próximo, enquanto a utilização usa o valor sem arredondamento. Por exemplo, 40 ÷ 16 = 2,5 aparece como 3, não como três janelas completas que podem ser agendadas. A janela sugerida de 2, 4 ou 6 horas é ilustrativa, não um SLA nem um agendamento."
+    "capacityNote": "A estimativa pressupõe que todas as 40 horas por técnico estejam disponíveis para atendimento: deslocamentos, pausas e tarefas administrativas não são descontados. A capacidade exibida é arredondada para o inteiro mais próximo, enquanto a utilização usa o valor sem arredondamento. Por exemplo, 40 ÷ 16 = 2,5 aparece como 3, não como três janelas completas que podem ser agendadas. A janela sugerida de 2, 4 ou 6 horas é ilustrativa, não um SLA nem um agendamento.",
+    "travelCase": "Comparação fictícia de deslocamento: 1 técnico × 40 horas semanais ÷ 4 horas no local = 10 janelas teóricas. Se cada visita também exigir 1 hora de deslocamento, 40 ÷ (4 + 1) = 8 visitas teóricas antes das pausas ou de outras tarefas. É uma premissa manual de planejamento, não uma rota, promessa ou agendamento. Confirme separadamente o deslocamento real, o acesso, o fuso horário e a liberação.",
+    "surveyLink": "Confira o checklist de acesso e autorização da visita de substituição"
   },
   "es": {
     "name": "Español",
@@ -111,7 +115,9 @@
     "slaWorkload": "Consulta la estimación ilustrativa de horas de los tickets",
     "visitCase": "Revisar una franja ficticia de visita de 70 minutos",
     "visitCaseNote": "El caso separado asigna 55 minutos al trabajo y 15 a las pruebas. La capacidad semanal no confirma una visita concreta. Este enlace no transfiere estimaciones, programa ni autoriza una visita.",
-    "capacityNote": "La estimación supone que las 40 horas por técnico están disponibles para el servicio: no descuenta desplazamientos, pausas ni tareas administrativas. La capacidad mostrada se redondea al entero más próximo, mientras que la utilización usa el valor sin redondear. Por ejemplo, 40 ÷ 16 = 2,5 se muestra como 3, no como tres franjas completas que se puedan reservar. La franja sugerida de 2, 4 o 6 horas es orientativa, no un SLA ni una reserva."
+    "capacityNote": "La estimación supone que las 40 horas por técnico están disponibles para el servicio: no descuenta desplazamientos, pausas ni tareas administrativas. La capacidad mostrada se redondea al entero más próximo, mientras que la utilización usa el valor sin redondear. Por ejemplo, 40 ÷ 16 = 2,5 se muestra como 3, no como tres franjas completas que se puedan reservar. La franja sugerida de 2, 4 o 6 horas es orientativa, no un SLA ni una reserva.",
+    "travelCase": "Comparación ficticia de desplazamientos: 1 técnico × 40 horas semanales ÷ 4 horas en el sitio = 10 franjas teóricas. Si cada visita requiere además 1 hora de desplazamiento, 40 ÷ (4 + 1) = 8 visitas teóricas antes de pausas u otras tareas. Es una hipótesis manual de planificación, no una ruta, promesa ni reserva. Confirma por separado el desplazamiento real, el acceso, la zona horaria y la autorización.",
+    "surveyLink": "Consulta la lista de acceso y autorización de la visita de sustitución"
   },
   "fr": {
     "name": "Français",
@@ -150,7 +156,9 @@
     "slaWorkload": "Consultez l’estimation illustrative des heures de traitement des tickets",
     "visitCase": "Examiner un créneau d’intervention fictif de 70 minutes",
     "visitCaseNote": "Le cas distinct prévoit 55 minutes de travail et 15 de tests. La capacité hebdomadaire ne confirme pas une intervention précise. Ce lien ne transfère aucune estimation, ne réserve ni n’autorise une intervention.",
-    "capacityNote": "L’estimation suppose que les 40 heures par technicien sont disponibles pour les interventions : déplacements, pauses et tâches administratives ne sont pas déduits. La capacité affichée est arrondie à l’entier le plus proche, tandis que le taux d’utilisation repose sur la valeur non arrondie. Par exemple, 40 ÷ 16 = 2,5 s’affiche comme 3, et non comme trois créneaux complets pouvant être réservés. Le créneau suggéré de 2, 4 ou 6 heures est indicatif, ce n’est ni un SLA ni une réservation."
+    "capacityNote": "L’estimation suppose que les 40 heures par technicien sont disponibles pour les interventions : déplacements, pauses et tâches administratives ne sont pas déduits. La capacité affichée est arrondie à l’entier le plus proche, tandis que le taux d’utilisation repose sur la valeur non arrondie. Par exemple, 40 ÷ 16 = 2,5 s’affiche comme 3, et non comme trois créneaux complets pouvant être réservés. Le créneau suggéré de 2, 4 ou 6 heures est indicatif, ce n’est ni un SLA ni une réservation.",
+    "travelCase": "Comparaison fictive des déplacements : 1 technicien × 40 heures hebdomadaires ÷ 4 heures sur site = 10 créneaux théoriques. Si chaque intervention exige aussi 1 heure de déplacement, 40 ÷ (4 + 1) = 8 interventions théoriques avant les pauses ou autres tâches. C’est une hypothèse manuelle de planification, ni un itinéraire, ni une promesse, ni une réservation. Confirmez séparément le temps de déplacement réel, l’accès, le fuseau horaire et l’autorisation.",
+    "surveyLink": "Consulter la liste de contrôle d’accès et d’autorisation du remplacement"
   },
   "de": {
     "name": "Deutsch",
@@ -189,6 +197,8 @@
     "slaWorkload": "Beispielhafte Prüfung der geschätzten Ticketstunden ansehen",
     "visitCase": "Fiktives Einsatzzeitfenster von 70 Minuten prüfen",
     "visitCaseNote": "Das separate Beispiel sieht 55 Minuten für die Arbeit und 15 für Tests vor. Die Wochenkapazität bestätigt keinen bestimmten Einsatz. Dieser Link überträgt keine Schätzwerte, bucht und genehmigt keinen Einsatz.",
-    "capacityNote": "Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung."
+    "capacityNote": "Die Schätzung geht davon aus, dass alle 40 Stunden je Fachkraft für Einsätze verfügbar sind: Fahrzeiten, Pausen und Verwaltungsaufgaben werden nicht abgezogen. Die angezeigte Kapazität wird auf die nächste ganze Zahl gerundet; die Auslastung basiert dagegen auf dem ungerundeten Wert. Zum Beispiel wird 40 ÷ 16 = 2,5 als 3 angezeigt, nicht als drei vollständig buchbare Zeitfenster. Das vorgeschlagene Zeitfenster von 2, 4 oder 6 Stunden ist ein Beispiel, kein SLA und keine Buchung.",
+    "travelCase": "Fiktiver Fahrzeitvergleich: 1 Fachkraft × 40 Wochenstunden ÷ 4 Stunden vor Ort = 10 theoretische Zeitfenster. Wenn jeder Einsatz zusätzlich 1 Stunde Fahrzeit erfordert, ergeben 40 ÷ (4 + 1) = 8 theoretische Einsätze vor Pausen oder anderen Aufgaben. Das ist eine manuelle Planungsannahme, keine Route, Zusage oder Buchung. Bestätigen Sie die tatsächliche Fahrzeit, den Zugang, die Zeitzone und die Freigabe separat.",
+    "surveyLink": "Checkliste für Zugang und Freigabe beim Austausch ansehen"
   }
 }
